@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title th:text="${pageTitle}">Заявки</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="${pageTitle}">Все Заявки</h2>
+
+    <!-- Alert if no requests -->
+    <div class="alert" th:if="${#lists.isEmpty(requests)}">
+        Заявки не найдены.
+    </div>
+
+    <!-- Requests Grid -->
+    <div class="cards-grid" th:unless="${#lists.isEmpty(requests)}">
+        <div class="request-card"
+             th:each="request : ${requests}"
+             th:classappend="${request.handled} ? 'processed' : 'new'">
+
+            <h5>
+                <span th:text="${request.handled} ? '' : '*(Новая) '"></span>
+                <span>Заявка от </span>
+                <span th:text="${request.userName}">Имя пользователя</span>
+            </h5>
+
+            <p class="course">
+                <strong>Курс:</strong> <span th:text="${request.courseName}">Название курса</span>
+            </p>
+
+            <p th:if="${request.commentary}" th:text="${request.commentary}">
+                Комментарий к заявке
+            </p>
+
+            <p class="phone">
+                <strong>Тел:</strong> <span th:text="${request.phone}">+77777777777</span>
+                <a th:href="@{/view/{id}(id=${request.id})}" class="more-link" style="margin-left: 20px;">Подробнее</a>
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

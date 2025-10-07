@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE">CRM Система</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container" style="max-width: 100%; padding: 0;">
+        <a class="navbar-brand" href="/">CRM Система</a>
+        <div class="navbar-links">
+            <a class="nav-link" href="/">Все Заявки</a>
+            <a class="nav-link" href="/pending">Новые Заявки</a>
+            <a class="nav-link" href="/processed">Обработанные заявки</a>
+            <a class="nav-link add-btn" href="/add">+ Добавить заявку</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+    <div layout:fragment="content">
+        <!-- Page content will be inserted here -->
+    </div>
+</div>
+</body>
+</html>

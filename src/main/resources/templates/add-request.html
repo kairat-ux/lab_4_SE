@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Добавить заявку</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="form-container">
+        <h3 style="text-align: center; margin-bottom: 30px;">Добавить заявку</h3>
+
+        <form th:action="@{/add}" th:object="${request}" method="post">
+            <div class="form-group">
+                <label for="userName">ФИО :</label>
+                <input type="text"
+                       class="form-control"
+                       id="userName"
+                       th:field="*{userName}"
+                       placeholder="ФИО :"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="courseName">Курс :</label>
+                <select class="form-control"
+                        id="courseName"
+                        th:field="*{courseName}"
+                        required>
+                    <option value="">Выберите курс</option>
+                    <option value="Java Standard Edition">Java Standard Edition</option>
+                    <option value="Web Technologies">Web Technologies</option>
+                    <option value="Python Programming Language">Python Programming Language</option>
+                    <option value="Java Pro">Java Pro</option>
+                    <option value="UX/UI Design">UX/UI Design</option>
+                    <option value="Django Framework">Django Framework</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Телефон :</label>
+                <input type="tel"
+                       class="form-control"
+                       id="phone"
+                       th:field="*{phone}"
+                       placeholder="+7(___)________"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="commentary">Комментарии :</label>
+                <textarea class="form-control"
+                          id="commentary"
+                          th:field="*{commentary}"
+                          rows="4"
+                          placeholder="Комментарии"></textarea>
+            </div>
+
+            <div style="text-align: center;">
+                <button type="submit" class="btn btn-success">
+                    Добавить заявку
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

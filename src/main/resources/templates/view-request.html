@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Просмотр заявки</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="back-button">
+        <a href="/" class="back-link">← Назад к списку</a>
+    </div>
+
+    <div class="detail-container" th:classappend="${request.handled} ? 'processed' : 'new'">
+
+        <div class="detail-header">
+            <h3 th:text="${request.handled} ? 'Обработанная заявка' : '*** Новая необработанная заявка ***'">
+                Заголовок
+            </h3>
+        </div>
+
+        <div class="detail-body">
+            <div class="detail-row">
+                <div class="detail-label">ФИО :</div>
+                <div class="detail-value">
+                    <span th:text="${request.userName}">Имя пользователя</span>
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Курс :</div>
+                <div class="detail-value">
+                    <span th:text="${request.courseName}">Название курса</span>
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Телефон :</div>
+                <div class="detail-value">
+                    <span th:text="${request.phone}">+77777777777</span>
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Комментарии :</div>
+                <div class="detail-value">
+                    <span th:if="${request.commentary != null and !request.commentary.isEmpty()}" th:text="${request.commentary}"></span>
+                    <span th:if="${request.commentary == null or request.commentary.isEmpty()}">Нет комментариев</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-actions">
+            <!-- Process Button (only if not handled) -->
+            <form th:if="${!request.handled}"
+                  th:action="@{/process/{id}(id=${request.id})}"
+                  method="post">
+                <button type="submit" class="btn btn-success">
+                    Обработать заявку
+                </button>
+            </form>
+
+            <!-- Spacer if processed -->
+            <div th:if="${request.handled}" style="flex: 1;"></div>
+
+            <!-- Delete Button -->
+            <form th:action="@{/delete/{id}(id=${request.id})}"
+                  method="post"
+                  onsubmit="return confirm('Вы уверены что хотите удалить эту заявку?');">
+                <button type="submit" class="btn btn-danger">
+                    Удалить заявку
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
